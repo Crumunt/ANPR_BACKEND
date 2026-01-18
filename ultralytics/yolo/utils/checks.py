@@ -11,8 +11,19 @@ from typing import Optional
 
 import cv2
 import numpy as np
-import pkg_resources as pkg
 import torch
+
+# Use importlib.metadata instead of deprecated pkg_resources
+try:
+    from importlib.metadata import version, PackageNotFoundError
+    from packaging.version import parse as parse_version
+    from packaging.requirements import Requirement
+    USE_IMPORTLIB = True
+except ImportError:
+    # Fallback to pkg_resources for older Python versions
+    import pkg_resources as pkg
+    from pkg_resources import parse_version
+    USE_IMPORTLIB = False
 
 from ultralytics.yolo.utils import (AUTOINSTALL, FONT, LOGGER, ROOT, USER_CONFIG_DIR, TryExcept, colorstr, emojis,
                                     is_docker, is_jupyter_notebook)
@@ -89,9 +100,8 @@ def check_version(current: str = "0.0.0",
     Returns:
         bool: True if minimum version is met, False otherwise.
     """
-    from pkg_resources import parse_version
-    current, minimum = (parse_version(x) for x in (current, minimum))
-    result = (current == minimum) if pinned else (current >= minimum)  # bool
+    current_ver, minimum_ver = (parse_version(x) for x in (current, minimum))
+    result = (current_ver == minimum_ver) if pinned else (current_ver >= minimum_ver)  # bool
     warning_message = f"WARNING ⚠️ {name}{minimum} is required by YOLOv5, but {name}{current} is currently installed"
     if hard:
         assert result, emojis(warning_message)  # assert min requirements met
@@ -153,25 +163,110 @@ def check_python(minimum: str = '3.7.0') -> bool:
     check_version(platform.python_version(), minimum, name='Python ', hard=True)
 
 
+def _parse_requirement_string(req_str: str):
+    """
+    Parse a requirement string and return the package name and version specifier.
+    
+    Args:
+        req_str (str): Requirement string (e.g., 'package>=1.0.0').
+    
+    Returns:
+        tuple: (package_name, version_specifier) or (package_name, None) if no specifier.
+    """
+    if USE_IMPORTLIB:
+        try:
+            req = Requirement(req_str)
+            return req.name, str(req.specifier) if req.specifier else None
+        except Exception:
+            return req_str, None
+    else:
+        try:
+            req = pkg.Requirement.parse(req_str)
+            return req.project_name, str(req.specifier) if req.specifier else None
+        except Exception:
+            return req_str, None
+
+
+def _check_package_installed(requirement: str) -> bool:
+    """
+    Check if a package requirement is satisfied.
+    
+    Args:
+        requirement (str): Package requirement string (e.g., 'package>=1.0.0').
+    
+    Returns:
+        bool: True if requirement is satisfied, False otherwise.
+    """
+    if USE_IMPORTLIB:
+        try:
+            req = Requirement(requirement)
+            installed_version = version(req.name)
+            if req.specifier:
+                return parse_version(installed_version) in req.specifier
+            return True
+        except (PackageNotFoundError, Exception):
+            return False
+    else:
+        try:
+            pkg.require(requirement)
+            return True
+        except (pkg.VersionConflict, pkg.DistributionNotFound):
+            return False
+
+
+def _parse_requirements_file(file_path: Path, exclude=()):
+    """
+    Parse a requirements.txt file and return list of requirement strings.
+    
+    Args:
+        file_path (Path): Path to requirements.txt file.
+        exclude (tuple): Package names to exclude.
+    
+    Returns:
+        list: List of requirement strings.
+    """
+    requirements = []
+    with file_path.open() as f:
+        for line in f:
+            line = line.strip()
+            # Skip comments and empty lines
+            if not line or line.startswith('#'):
+                continue
+            # Parse the requirement
+            name, specifier = _parse_requirement_string(line)
+            if name and name not in exclude:
+                if specifier:
+                    requirements.append(f'{name}{specifier}')
+                else:
+                    requirements.append(name)
+    return requirements
+
+
 @TryExcept()
 def check_requirements(requirements=ROOT.parent / 'requirements.txt', exclude=(), install=True, cmds=''):
-    # Check installed dependencies meet YOLOv5 requirements (pass *.txt file or list of packages or single package str)
+    """
+    Check installed dependencies meet YOLOv5 requirements.
+    
+    Args:
+        requirements: Path to requirements.txt file, list of packages, or single package string.
+        exclude: Package names to exclude from checking.
+        install: If True, attempt to install missing packages.
+        cmds: Additional commands to pass to pip install.
+    """
     prefix = colorstr('red', 'bold', 'requirements:')
     check_python()  # check python version
+    
     if isinstance(requirements, Path):  # requirements.txt file
         file = requirements.resolve()
         assert file.exists(), f"{prefix} {file} not found, check failed."
-        with file.open() as f:
-            requirements = [f'{x.name}{x.specifier}' for x in pkg.parse_requirements(f) if x.name not in exclude]
+        requirements = _parse_requirements_file(file, exclude)
     elif isinstance(requirements, str):
         requirements = [requirements]
 
     s = ''
     n = 0
     for r in requirements:
-        try:
-            pkg.require(r)
-        except (pkg.VersionConflict, pkg.DistributionNotFound):  # exception if requirements not met
+        if not _check_package_installed(r):
             s += f'"{r}" '
             n += 1
 
@@ -189,7 +284,14 @@ def check_requirements(requirements=ROOT.parent / 'requirements.txt', exclude=()
 
 
 def check_suffix(file='yolov8n.pt', suffix=('.pt',), msg=''):
-    # Check file(s) for acceptable suffix
+    """
+    Check file(s) for acceptable suffix.
+    
+    Args:
+        file: File path or list of file paths to check.
+        suffix: Acceptable suffix(es).
+        msg: Additional message for assertion error.
+    """
     if file and suffix:
         if isinstance(suffix, str):
             suffix = [suffix]
@@ -200,7 +302,16 @@ def check_suffix(file='yolov8n.pt', suffix=('.pt',), msg=''):
 
 
 def check_file(file, suffix=''):
-    # Search/download file (if necessary) and return path
+    """
+    Search/download file (if necessary) and return path.
+    
+    Args:
+        file: File path or URL.
+        suffix: Expected file suffix.
+    
+    Returns:
+        str: Path to the file.
+    """
     check_suffix(file, suffix)  # optional
     file = str(file)  # convert to str()
     if Path(file).is_file() or not file:  # exists
@@ -225,12 +336,29 @@ def check_file(file, suffix=''):
 
 
 def check_yaml(file, suffix=('.yaml', '.yml')):
-    # Search/download YAML file (if necessary) and return path, checking suffix
+    """
+    Search/download YAML file (if necessary) and return path, checking suffix.
+    
+    Args:
+        file: File path or URL.
+        suffix: Acceptable suffix(es).
+    
+    Returns:
+        str: Path to the YAML file.
+    """
     return check_file(file, suffix)
 
 
 def check_imshow(warn=False):
-    # Check if environment supports image displays
+    """
+    Check if environment supports image displays.
+    
+    Args:
+        warn: If True, log a warning if display is not supported.
+    
+    Returns:
+        bool: True if display is supported, False otherwise.
+    """
     try:
         assert not is_jupyter_notebook()
         assert not is_docker()
@@ -245,8 +373,16 @@ def check_imshow(warn=False):
         return False
 
 
-def git_describe(path=ROOT):  # path must be a directory
-    # Return human-readable git description, i.e. v5.0-5-g3e25f1e https://git-scm.com/docs/git-describe
+def git_describe(path=ROOT):
+    """
+    Return human-readable git description.
+    
+    Args:
+        path: Path to git repository directory.
+    
+    Returns:
+        str: Git description string (e.g., v5.0-5-g3e25f1e) or empty string if not a git repo.
+    """
     try:
         assert (Path(path) / '.git').is_dir()
         return check_output(f'git -C {path} describe --tags --long --always', shell=True).decode()[:-1]
@@ -255,7 +391,14 @@ def git_describe(path=ROOT):  # path must be a directory
 
 
 def print_args(args: Optional[dict] = None, show_file=True, show_func=False):
-    # Print function arguments (optional args dict)
+    """
+    Print function arguments.
+    
+    Args:
+        args: Optional dict of arguments. If None, gets args automatically from caller.
+        show_file: If True, include file name in output.
+        show_func: If True, include function name in output.
+    """
     x = inspect.currentframe().f_back  # previous frame
     file, _, func, _, _ = inspect.getframeinfo(x)
     if args is None:  # get args automatically

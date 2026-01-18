@@ -1,0 +1,146 @@
+# License Plate Detection and Recognition Configuration
+# Philippine University Gate System
+
+# ============================================
+# Philippine Plate Detection Settings
+# ============================================
+has_ph_plates: true  # Enable Philippine plate format validation
+
+# Valid Philippine plate formats:
+# - ABC-1234 (3 letters, hyphen, 4 numbers)
+# - ABC-123 (3 letters, hyphen, 3 numbers)
+# - AB-1234 (2 letters, hyphen, 4 numbers)
+# - 1234-AB (4 numbers, hyphen, 2 letters)
+
+# ============================================
+# OCR Settings
+# ============================================
+ocr:
+  # Character allowlist for OCR recognition
+  # Only these characters will be recognized
+  allowlist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-"
+  
+  # Minimum confidence threshold (0.0 - 1.0)
+  # Detections below this threshold are discarded
+  confidence_threshold: 0.6
+  
+  # Enable angle classification for rotated plates
+  use_angle_cls: true
+  
+  # OCR language
+  lang: "en"
+
+# ============================================
+# Image Preprocessing Settings
+# ============================================
+preprocessing:
+  # Enable CLAHE (Contrast Limited Adaptive Histogram Equalization)
+  # Disabled for better performance on CPU
+  enable_clahe: false
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: [8, 8]
+  
+  # Image upscaling settings
+  # Disabled for better performance - OCR works well on moderate resolution
+  enable_upscale: false
+  min_width: 200  # Minimum width in pixels
+  scale_factor: 2.0  # Scale factor for upscaling (2.0-3.0 recommended)
+  
+  # Noise reduction
+  enable_blur: false
+  blur_kernel_size: 3
+  
+  # Adaptive thresholding for varying lighting
+  enable_adaptive_threshold: false
+  adaptive_block_size: 11
+  adaptive_c: 2
+
+# ============================================
+# Camera Settings
+# ============================================
+camera:
+  # Number of cameras (1-2)
+  num_cameras: 1
+  
+  # Camera indices to use
+  # For single camera: [0]
+  # For dual cameras: [0, 1]
+  camera_indices: [0]
+  
+  # Camera names for identification in output
+  camera_names:
+    0: "gate_entrance"
+    1: "gate_exit"
+  
+  # Flip webcam feed horizontally (mirror mode)
+  flip_webcam: true
+
+# ============================================
+# Input Mode Settings
+# ============================================
+input:
+  # Input mode: "webcam" or "video"
+  mode: "webcam"
+  
+  # Video file path(s) for video mode
+  # Can be single path or list of paths
+  video_paths: []
+  
+  # Process every Nth frame (1 = all frames, 2 = every other frame, etc.)
+  # Higher values = faster but may miss some plates
+  # Recommended: 5-10 for real-time webcam on CPU
+  frame_skip: 8
+  
+  # FPS limit (0 = no limit)
+  fps_limit: 30
+
+# ============================================
+# Duplicate Prevention Settings
+# ============================================
+duplicate_prevention:
+  # Enable duplicate detection prevention
+  enabled: true
+  
+  # Cooldown period in seconds
+  # Same plate won't be logged again within this window
+  # Increased to reduce OCR calls on the same vehicle
+  cooldown_seconds: 10
+  
+  # Keep highest confidence reading for same plate
+  keep_highest_confidence: true
+
+# ============================================
+# Output Settings
+# ============================================
+output:
+  # Output directory for all results
+  output_dir: "runs/detect/predict"
+  
+  # Save detection results as JSON
+  save_json: true
+  
+  # Save annotated video (for webcam mode)
+  save_video: true
+  
+  # Save individual cropped plates
+  save_crops: true
+  
+  # Save detection labels (txt format)
+  save_txt: true
+  
+  # Show live preview
+  show_preview: true
+  
+  # Display FPS counter on preview
+  show_fps: true
+
+# ============================================
+# Logging Settings
+# ============================================
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  
+  # Log to file
+  log_to_file: true
+  log_file: "plate_detection.log"
