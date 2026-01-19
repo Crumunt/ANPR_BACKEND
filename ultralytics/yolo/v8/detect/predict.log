@@ -4226,3 +4226,250 @@
 [2026-01-18 13:51:42,171][ultralytics.yolo.v8.detect.predict][INFO] - Combined 3 text blocks: 'TP2013LT' (avg conf: 0.82)
 [2026-01-18 13:51:42,172][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP2013LT' (det conf: 0.91)
 [2026-01-18 13:51:42,174][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP2013LT', Processed: True, Frame: 30/1
+[2026-01-18 14:07:37,470][ultralytics.yolo.v8.detect.predict][INFO] - CUDA not available, forcing CPU device
+[2026-01-18 14:08:07,455][ultralytics.yolo.v8.detect.predict][INFO] - OCR debug images will be saved to: D:\kepstone\test\Automatic_Number_Plate_Detection_Recognition_YOLOv8\runs\detect\train38\ocr_debug
+[2026-01-18 14:08:07,456][ultralytics.yolo.v8.detect.predict][INFO] - Plate quality check failed: Aspect ratio invalid: 1.96 < 2.0
+[2026-01-18 14:08:07,460][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0001_*.jpg
+[2026-01-18 14:08:07,466][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (250, 880, 3)
+[2026-01-18 14:08:08,235][ultralytics.yolo.v8.detect.predict][INFO] - CUDA not available - EasyOCR will use CPU
+[2026-01-18 14:08:08,236][ultralytics.yolo.v8.detect.predict][INFO] - Initializing EasyOCR (GPU: False)
+[2026-01-18 14:08:12,642][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR initialized successfully
+[2026-01-18 14:08:17,298][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(74), np.int32(78)], [np.int32(264), np.int32(78)], [np.int32(264), np.int32(228)], [np.int32(74), np.int32(228)]], 'TP', np.float64(0.3890612172226611)), ([[np.int32(410), np.int32(124)], [np.int32(496), np.int32(124)], [np.int32(496), np.int32(175)], [np.int32(410), np.int32(175)]], '[2013', np.float64(0.7169955673589616))]
+[2026-01-18 14:08:17,299][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.39)
+[2026-01-18 14:08:17,301][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '[2013' (conf: 0.72)
+[2026-01-18 14:08:17,302][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.92)
+[2026-01-18 14:08:17,305][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 1/1
+[2026-01-18 14:08:17,843][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0002_*.jpg
+[2026-01-18 14:08:17,863][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (250, 1017, 3)
+[2026-01-18 14:08:23,371][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(80), np.int32(60)], [np.int32(320), np.int32(60)], [np.int32(320), np.int32(210)], [np.int32(80), np.int32(210)]], 'TP', np.float64(0.45782846764460294)), ([[np.int32(442), np.int32(121)], [np.int32(533), np.int32(121)], [np.int32(533), np.int32(172)], [np.int32(442), np.int32(172)]], 'DB', np.float64(0.17128164163714366))]
+[2026-01-18 14:08:23,372][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.46)
+[2026-01-18 14:08:23,372][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'DB' (conf: 0.17)
+[2026-01-18 14:08:23,373][ultralytics.yolo.v8.detect.predict][INFO] - Skipping low confidence: 0.17 < 0.3
+[2026-01-18 14:08:23,373][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.92)
+[2026-01-18 14:08:23,375][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 2/1
+[2026-01-18 14:08:23,686][ultralytics.yolo.v8.detect.predict][INFO] - Plate quality check failed: Image too blurry: 115.24 < 150
+[2026-01-18 14:08:23,690][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0003_*.jpg
+[2026-01-18 14:08:23,702][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (375, 1537, 3)
+[2026-01-18 14:08:35,719][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: []
+[2026-01-18 14:08:35,719][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR returned no results
+[2026-01-18 14:08:35,720][ultralytics.yolo.v8.detect.predict][INFO] - OCR returned empty result
+[2026-01-18 14:08:35,720][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: '', Processed: True, Frame: 3/1
+[2026-01-18 14:08:36,048][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0004_*.jpg
+[2026-01-18 14:08:36,059][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (375, 1562, 3)
+[2026-01-18 14:08:47,355][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(119), np.int32(45)], [np.int32(381), np.int32(45)], [np.int32(381), np.int32(303)], [np.int32(119), np.int32(303)]], 'Ti', np.float64(0.10102317791781544)), ([[np.int32(689), np.int32(177)], [np.int32(817), np.int32(177)], [np.int32(817), np.int32(245)], [np.int32(689), np.int32(245)]], '2013', np.float64(0.9728385210037231))]
+[2026-01-18 14:08:47,356][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'Ti' (conf: 0.10)
+[2026-01-18 14:08:47,356][ultralytics.yolo.v8.detect.predict][INFO] - Skipping low confidence: 0.10 < 0.3
+[2026-01-18 14:08:47,356][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '2013' (conf: 0.97)
+[2026-01-18 14:08:47,357][ultralytics.yolo.v8.detect.predict][INFO] - OCR returned empty result
+[2026-01-18 14:08:47,358][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: '', Processed: True, Frame: 4/1
+[2026-01-18 14:08:47,672][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0005_*.jpg
+[2026-01-18 14:08:47,681][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (375, 1545, 3)
+[2026-01-18 14:08:58,511][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(681), np.int32(173)], [np.int32(813), np.int32(173)], [np.int32(813), np.int32(246)], [np.int32(681), np.int32(246)]], '2023', np.float64(0.6050472855567932)), ([[np.float64(150.81046002775201), np.float64(28.02359269935064)], [np.float64(554.8061013125658), np.float64(91.73852896841082)], [np.float64(503.189539972248), np.float64(339.9764073006494)], [np.float64(99.19389868743413), np.float64(276.26147103158917)]], 'TP', np.float64(0.5088826752574541))]
+[2026-01-18 14:08:58,511][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '2023' (conf: 0.61)
+[2026-01-18 14:08:58,512][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.51)
+[2026-01-18 14:08:58,513][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.93)
+[2026-01-18 14:08:58,515][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 5/1
+[2026-01-18 14:08:58,815][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0006_*.jpg
+[2026-01-18 14:08:58,826][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (375, 1565, 3)
+[2026-01-18 14:09:09,695][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(701), np.int32(173)], [np.int32(829), np.int32(173)], [np.int32(829), np.int32(241)], [np.int32(701), np.int32(241)]], '2013', np.float64(0.9919436573982239)), ([[np.float64(157.86445071614838), np.float64(17.021498906317145)], [np.float64(560.9860605856054), np.float64(90.19350135803356)], [np.float64(503.1355492838516), np.float64(340.97850109368284)], [np.float64(101.01393941439457), np.float64(267.80649864196647)]], 'TP', np.float64(0.7948731246967977))]
+[2026-01-18 14:09:09,696][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '2013' (conf: 0.99)
+[2026-01-18 14:09:09,696][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.79)
+[2026-01-18 14:09:09,697][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.93)
+[2026-01-18 14:09:09,699][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 6/1
+[2026-01-18 14:09:10,028][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0007_*.jpg
+[2026-01-18 14:09:10,033][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (252, 1027, 3)
+[2026-01-18 14:09:15,087][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(77), np.int32(9)], [np.int32(389), np.int32(9)], [np.int32(389), np.int32(237)], [np.int32(77), np.int32(237)]], 'TP', np.float64(0.9226405470031376)), ([[np.int32(470), np.int32(120)], [np.int32(556), np.int32(120)], [np.int32(556), np.int32(168)], [np.int32(470), np.int32(168)]], '2013', np.float64(0.9910494500880419))]
+[2026-01-18 14:09:15,088][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.92)
+[2026-01-18 14:09:15,088][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '2013' (conf: 0.99)
+[2026-01-18 14:09:15,089][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.92)
+[2026-01-18 14:09:15,090][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 7/1
+[2026-01-18 14:09:15,455][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0008_*.jpg
+[2026-01-18 14:09:15,461][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (257, 1035, 3)
+[2026-01-18 14:09:21,526][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(98), np.int32(12)], [np.int32(404), np.int32(12)], [np.int32(404), np.int32(234)], [np.int32(98), np.int32(234)]], 'TP', np.float64(0.4589356337067874)), ([[np.int32(482), np.int32(121)], [np.int32(573), np.int32(121)], [np.int32(573), np.int32(172)], [np.int32(482), np.int32(172)]], 'p0z3', np.float64(0.24471393989186602))]
+[2026-01-18 14:09:21,527][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.46)
+[2026-01-18 14:09:21,528][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'p0z3' (conf: 0.24)
+[2026-01-18 14:09:21,528][ultralytics.yolo.v8.detect.predict][INFO] - Skipping low confidence: 0.24 < 0.3
+[2026-01-18 14:09:21,529][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.92)
+[2026-01-18 14:09:21,531][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 8/1
+[2026-01-18 14:09:21,842][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0009_*.jpg
+[2026-01-18 14:09:21,846][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (265, 1045, 3)
+[2026-01-18 14:09:27,936][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(101), np.int32(20)], [np.int32(405), np.int32(20)], [np.int32(405), np.int32(245)], [np.int32(101), np.int32(245)]], 'TP', np.float64(0.8774048119691736)), ([[np.int32(488), np.int32(131)], [np.int32(579), np.int32(131)], [np.int32(579), np.int32(184)], [np.int32(488), np.int32(184)]], '2013', np.float64(0.1908515067140179))]
+[2026-01-18 14:09:27,937][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.88)
+[2026-01-18 14:09:27,937][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '2013' (conf: 0.19)
+[2026-01-18 14:09:27,938][ultralytics.yolo.v8.detect.predict][INFO] - Skipping low confidence: 0.19 < 0.3
+[2026-01-18 14:09:27,938][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.93)
+[2026-01-18 14:09:27,940][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 9/1
+[2026-01-18 14:09:28,255][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0010_*.jpg
+[2026-01-18 14:09:28,259][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (262, 1077, 3)
+[2026-01-18 14:09:34,426][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(91), np.int32(19)], [np.int32(407), np.int32(19)], [np.int32(407), np.int32(247)], [np.int32(91), np.int32(247)]], 'TP', np.float64(0.9344502790982004)), ([[np.int32(488), np.int32(129)], [np.int32(581), np.int32(129)], [np.int32(581), np.int32(182)], [np.int32(488), np.int32(182)]], '[2013', np.float64(0.9643232225520839))]
+[2026-01-18 14:09:34,427][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.93)
+[2026-01-18 14:09:34,428][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '[2013' (conf: 0.96)
+[2026-01-18 14:09:34,428][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.92)
+[2026-01-18 14:09:34,431][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 10/1
+[2026-01-18 14:09:34,708][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0011_*.jpg
+[2026-01-18 14:09:34,711][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (260, 1060, 3)
+[2026-01-18 14:09:40,499][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(97), np.int32(19)], [np.int32(403), np.int32(19)], [np.int32(403), np.int32(247)], [np.int32(97), np.int32(247)]], 'Tp', np.float64(0.6106872643496696)), ([[np.int32(492), np.int32(124)], [np.int32(580), np.int32(124)], [np.int32(580), np.int32(174)], [np.int32(492), np.int32(174)]], '2013', np.float64(0.5101445913314819))]
+[2026-01-18 14:09:40,500][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'Tp' (conf: 0.61)
+[2026-01-18 14:09:40,500][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '2013' (conf: 0.51)
+[2026-01-18 14:09:40,501][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.91)
+[2026-01-18 14:09:40,503][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 11/1
+[2026-01-18 14:09:40,932][ultralytics.yolo.v8.detect.predict][INFO] - Plate quality check failed: Image too blurry: 143.59 < 150
+[2026-01-18 14:09:40,938][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0012_*.jpg
+[2026-01-18 14:09:40,947][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (267, 1070, 3)
+[2026-01-18 14:09:46,900][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(71), np.int32(17)], [np.int32(399), np.int32(17)], [np.int32(399), np.int32(251)], [np.int32(71), np.int32(251)]], 'TP', np.float64(0.8808168731594836)), ([[np.int32(490), np.int32(122)], [np.int32(580), np.int32(122)], [np.int32(580), np.int32(174)], [np.int32(490), np.int32(174)]], '[2013', np.float64(0.7054507096735864))]
+[2026-01-18 14:09:46,901][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.88)
+[2026-01-18 14:09:46,901][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '[2013' (conf: 0.71)
+[2026-01-18 14:09:46,902][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.89)
+[2026-01-18 14:09:46,904][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 12/1
+[2026-01-18 14:09:47,201][ultralytics.yolo.v8.detect.predict][INFO] - Plate quality check failed: Image too blurry: 134.67 < 150
+[2026-01-18 14:09:47,206][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0013_*.jpg
+[2026-01-18 14:09:47,211][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (265, 1077, 3)
+[2026-01-18 14:09:53,268][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(99), np.int32(19)], [np.int32(407), np.int32(19)], [np.int32(407), np.int32(253)], [np.int32(99), np.int32(253)]], 'Tp', np.float64(0.8512726902792865)), ([[np.int32(504), np.int32(124)], [np.int32(594), np.int32(124)], [np.int32(594), np.int32(174)], [np.int32(504), np.int32(174)]], '2013', np.float64(0.9995182156562805)), ([[np.int32(515), np.int32(171)], [np.int32(581), np.int32(171)], [np.int32(581), np.int32(189)], [np.int32(515), np.int32(189)]], 'Ht', np.float64(0.003959408107371123))]
+[2026-01-18 14:09:53,269][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'Tp' (conf: 0.85)
+[2026-01-18 14:09:53,270][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '2013' (conf: 1.00)
+[2026-01-18 14:09:53,270][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'Ht' (conf: 0.00)
+[2026-01-18 14:09:53,270][ultralytics.yolo.v8.detect.predict][INFO] - Skipping low confidence: 0.00 < 0.3
+[2026-01-18 14:09:53,271][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.91)
+[2026-01-18 14:09:53,273][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 13/1
+[2026-01-18 14:09:53,552][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0014_*.jpg
+[2026-01-18 14:09:53,557][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (265, 1087, 3)
+[2026-01-18 14:09:59,511][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(118), np.int32(30)], [np.int32(406), np.int32(30)], [np.int32(406), np.int32(248)], [np.int32(118), np.int32(248)]], 'TP', np.float64(0.9710233064943137)), ([[np.int32(512), np.int32(122)], [np.int32(604), np.int32(122)], [np.int32(604), np.int32(172)], [np.int32(512), np.int32(172)]], '[2013', np.float64(0.6892828545038304))]
+[2026-01-18 14:09:59,515][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.97)
+[2026-01-18 14:09:59,516][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '[2013' (conf: 0.69)
+[2026-01-18 14:09:59,516][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.91)
+[2026-01-18 14:09:59,518][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 14/1
+[2026-01-18 14:09:59,844][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0015_*.jpg
+[2026-01-18 14:09:59,851][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (252, 1085, 3)
+[2026-01-18 14:10:05,438][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(85), np.int32(19)], [np.int32(387), np.int32(19)], [np.int32(387), np.int32(247)], [np.int32(85), np.int32(247)]], 'TP', np.float64(0.9063024884853998)), ([[np.int32(480), np.int32(116)], [np.int32(572), np.int32(116)], [np.int32(572), np.int32(166)], [np.int32(480), np.int32(166)]], '2013', np.float64(0.5895525924381683)), ([[np.int32(894), np.int32(42)], [np.int32(1072), np.int32(42)], [np.int32(1072), np.int32(210)], [np.int32(894), np.int32(210)]], '7|', np.float64(0.6967041429102161))]
+[2026-01-18 14:10:05,439][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.91)
+[2026-01-18 14:10:05,439][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '2013' (conf: 0.59)
+[2026-01-18 14:10:05,440][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '7|' (conf: 0.70)
+[2026-01-18 14:10:05,441][ultralytics.yolo.v8.detect.predict][INFO] - Combined 2 text blocks: 'TP7' (avg conf: 0.80)
+[2026-01-18 14:10:05,441][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP7' (det conf: 0.92)
+[2026-01-18 14:10:05,444][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP7', Processed: True, Frame: 15/1
+[2026-01-18 14:10:05,726][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0016_*.jpg
+[2026-01-18 14:10:05,733][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (275, 1082, 3)
+[2026-01-18 14:10:11,628][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(502), np.int32(138)], [np.int32(570), np.int32(138)], [np.int32(570), np.int32(190)], [np.int32(502), np.int32(190)]], 'Foz', np.float64(0.2594628192616109))]
+[2026-01-18 14:10:11,629][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'Foz' (conf: 0.26)
+[2026-01-18 14:10:11,630][ultralytics.yolo.v8.detect.predict][INFO] - Skipping low confidence: 0.26 < 0.3
+[2026-01-18 14:10:11,631][ultralytics.yolo.v8.detect.predict][INFO] - OCR returned empty result
+[2026-01-18 14:10:11,631][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: '', Processed: True, Frame: 16/1
+[2026-01-18 14:10:11,929][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0017_*.jpg
+[2026-01-18 14:10:11,935][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (272, 1150, 3)
+[2026-01-18 14:10:18,426][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(85), np.int32(25)], [np.int32(398), np.int32(25)], [np.int32(398), np.int32(254)], [np.int32(85), np.int32(254)]], 'TP', np.float64(0.7620951120694816)), ([[np.int32(498), np.int32(132)], [np.int32(596), np.int32(132)], [np.int32(596), np.int32(188)], [np.int32(498), np.int32(188)]], 'p2013', np.float64(0.4170882033938995)), ([[np.int32(510), np.int32(182)], [np.int32(585), np.int32(182)], [np.int32(585), np.int32(202)], [np.int32(510), np.int32(202)]], 'OCSa', np.float64(0.027237016707658768))]
+[2026-01-18 14:10:18,427][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.76)
+[2026-01-18 14:10:18,427][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'p2013' (conf: 0.42)
+[2026-01-18 14:10:18,427][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'OCSa' (conf: 0.03)
+[2026-01-18 14:10:18,428][ultralytics.yolo.v8.detect.predict][INFO] - Skipping low confidence: 0.03 < 0.3
+[2026-01-18 14:10:18,428][ultralytics.yolo.v8.detect.predict][INFO] - Combined 2 text blocks: 'TPP' (avg conf: 0.59)
+[2026-01-18 14:10:18,429][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TPP' (det conf: 0.92)
+[2026-01-18 14:10:18,431][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TPP', Processed: True, Frame: 17/1
+[2026-01-18 14:10:18,735][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0018_*.jpg
+[2026-01-18 14:10:18,741][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (257, 1120, 3)
+[2026-01-18 14:10:25,329][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(96), np.int32(24)], [np.int32(398), np.int32(24)], [np.int32(398), np.int32(244)], [np.int32(96), np.int32(244)]], 'Tp', np.float64(0.6592320485580517)), ([[np.int32(498), np.int32(120)], [np.int32(594), np.int32(120)], [np.int32(594), np.int32(174)], [np.int32(498), np.int32(174)]], 'p013', np.float64(0.41865330934524536)), ([[np.int32(511), np.int32(171)], [np.int32(577), np.int32(171)], [np.int32(577), np.int32(187)], [np.int32(511), np.int32(187)]], 'OKRIOL', np.float64(0.03548790027454511))]
+[2026-01-18 14:10:25,330][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'Tp' (conf: 0.66)
+[2026-01-18 14:10:25,330][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'p013' (conf: 0.42)
+[2026-01-18 14:10:25,331][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'OKRIOL' (conf: 0.04)
+[2026-01-18 14:10:25,331][ultralytics.yolo.v8.detect.predict][INFO] - Skipping low confidence: 0.04 < 0.3
+[2026-01-18 14:10:25,332][ultralytics.yolo.v8.detect.predict][INFO] - Combined 2 text blocks: 'TPP013' (avg conf: 0.54)
+[2026-01-18 14:10:25,332][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TPP013' (det conf: 0.93)
+[2026-01-18 14:10:25,335][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TPP013', Processed: True, Frame: 18/1
+[2026-01-18 14:10:25,709][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0019_*.jpg
+[2026-01-18 14:10:25,714][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (260, 1102, 3)
+[2026-01-18 14:10:32,414][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(85), np.int32(41)], [np.int32(375), np.int32(41)], [np.int32(375), np.int32(253)], [np.int32(85), np.int32(253)]], 'TP', np.float64(0.7533215518282582)), ([[np.int32(482), np.int32(124)], [np.int32(576), np.int32(124)], [np.int32(576), np.int32(174)], [np.int32(482), np.int32(174)]], 'D0B', np.float64(0.029753592610025272))]
+[2026-01-18 14:10:32,415][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.75)
+[2026-01-18 14:10:32,415][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'D0B' (conf: 0.03)
+[2026-01-18 14:10:32,416][ultralytics.yolo.v8.detect.predict][INFO] - Skipping low confidence: 0.03 < 0.3
+[2026-01-18 14:10:32,416][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.91)
+[2026-01-18 14:10:32,420][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 19/1
+[2026-01-18 14:10:32,760][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0020_*.jpg
+[2026-01-18 14:10:32,767][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (257, 1120, 3)
+[2026-01-18 14:10:40,330][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(70), np.int32(30)], [np.int32(355), np.int32(30)], [np.int32(355), 257], [np.int32(70), 257]], 'TP', np.float64(0.6671339855405332)), ([[np.int32(470), np.int32(122)], [np.int32(562), np.int32(122)], [np.int32(562), np.int32(172)], [np.int32(470), np.int32(172)]], '202', np.float64(0.0734824538230896))]
+[2026-01-18 14:10:40,330][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'TP' (conf: 0.67)
+[2026-01-18 14:10:40,331][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '202' (conf: 0.07)
+[2026-01-18 14:10:40,331][ultralytics.yolo.v8.detect.predict][INFO] - Skipping low confidence: 0.07 < 0.3
+[2026-01-18 14:10:40,332][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'TP' (det conf: 0.91)
+[2026-01-18 14:10:40,333][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'TP', Processed: True, Frame: 20/1
+[2026-01-18 14:10:40,606][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0021_*.jpg
+[2026-01-18 14:10:40,611][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (265, 1125, 3)
+[2026-01-18 14:10:47,380][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(466), np.int32(126)], [np.int32(558), np.int32(126)], [np.int32(558), np.int32(176)], [np.int32(466), np.int32(176)]], 'F013', np.float64(0.20113685727119446)), ([[np.int32(481), np.int32(177)], [np.int32(517), np.int32(177)], [np.int32(517), np.int32(191)], [np.int32(481), np.int32(191)]], 'OLa', np.float64(0.10787455827123005))]
+[2026-01-18 14:10:47,381][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'F013' (conf: 0.20)
+[2026-01-18 14:10:47,381][ultralytics.yolo.v8.detect.predict][INFO] - Skipping low confidence: 0.20 < 0.3
+[2026-01-18 14:10:47,382][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'OLa' (conf: 0.11)
+[2026-01-18 14:10:47,382][ultralytics.yolo.v8.detect.predict][INFO] - Skipping low confidence: 0.11 < 0.3
+[2026-01-18 14:10:47,383][ultralytics.yolo.v8.detect.predict][INFO] - OCR returned empty result
+[2026-01-18 14:10:47,383][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: '', Processed: True, Frame: 21/1
+[2026-01-18 14:10:47,656][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0022_*.jpg
+[2026-01-18 14:10:47,663][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (260, 1095, 3)
+[2026-01-18 14:10:53,711][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(480), np.int32(128)], [np.int32(574), np.int32(128)], [np.int32(574), np.int32(180)], [np.int32(480), np.int32(180)]], '202', np.float64(0.3416091715271388))]
+[2026-01-18 14:10:53,712][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '202' (conf: 0.34)
+[2026-01-18 14:10:53,712][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: '202' (det conf: 0.92)
+[2026-01-18 14:10:53,714][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: '202', Processed: True, Frame: 22/1
+[2026-01-18 14:10:53,991][ultralytics.yolo.v8.detect.predict][INFO] - Plate quality check failed: Image too blurry: 119.84 < 150
+[2026-01-18 14:10:53,995][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0023_*.jpg
+[2026-01-18 14:10:54,000][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (260, 1112, 3)
+[2026-01-18 14:10:59,120][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: []
+[2026-01-18 14:10:59,121][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR returned no results
+[2026-01-18 14:10:59,121][ultralytics.yolo.v8.detect.predict][INFO] - OCR returned empty result
+[2026-01-18 14:10:59,122][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: '', Processed: True, Frame: 23/1
+[2026-01-18 14:10:59,416][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0024_*.jpg
+[2026-01-18 14:10:59,427][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (375, 1412, 3)
+[2026-01-18 14:11:08,264][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(114), np.int32(130)], [np.int32(426), np.int32(130)], [np.int32(426), np.int32(326)], [np.int32(114), np.int32(326)]], 'MIT', np.float64(0.2767291824972899))]
+[2026-01-18 14:11:08,265][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'MIT' (conf: 0.28)
+[2026-01-18 14:11:08,266][ultralytics.yolo.v8.detect.predict][INFO] - Skipping low confidence: 0.28 < 0.3
+[2026-01-18 14:11:08,266][ultralytics.yolo.v8.detect.predict][INFO] - OCR returned empty result
+[2026-01-18 14:11:08,267][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: '', Processed: True, Frame: 24/1
+[2026-01-18 14:11:08,568][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0025_*.jpg
+[2026-01-18 14:11:08,575][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (375, 1610, 3)
+[2026-01-18 14:11:18,611][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(132), np.int32(99)], [np.int32(676), np.int32(99)], [np.int32(676), 375], [np.int32(132), 375]], 'NBC', np.float64(0.9912757001023312)), ([[np.int32(780), np.int32(108)], [np.int32(1544), np.int32(108)], [np.int32(1544), 375], [np.int32(780), 375]], '1234', np.float64(0.8042287011377475))]
+[2026-01-18 14:11:18,611][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'NBC' (conf: 0.99)
+[2026-01-18 14:11:18,612][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '1234' (conf: 0.80)
+[2026-01-18 14:11:18,612][ultralytics.yolo.v8.detect.predict][INFO] - Combined 2 text blocks: 'NBC1234' (avg conf: 0.90)
+[2026-01-18 14:11:18,613][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'NBC1234' (det conf: 0.91)
+[2026-01-18 14:11:18,614][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'NBC1234', Processed: True, Frame: 25/1
+[2026-01-18 14:11:18,883][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0026_*.jpg
+[2026-01-18 14:11:18,895][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (375, 1402, 3)
+[2026-01-18 14:11:27,510][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(91), np.int32(79)], [np.int32(1359), np.int32(79)], [np.int32(1359), 375], [np.int32(91), 375]], 'NBC 12341', np.float64(0.890616302523649))]
+[2026-01-18 14:11:27,511][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'NBC 12341' (conf: 0.89)
+[2026-01-18 14:11:27,512][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'NBC12341' (det conf: 0.91)
+[2026-01-18 14:11:27,514][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'NBC12341', Processed: True, Frame: 26/1
+[2026-01-18 14:11:27,785][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0027_*.jpg
+[2026-01-18 14:11:27,796][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (375, 1447, 3)
+[2026-01-18 14:11:36,825][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(93), np.int32(84)], [np.int32(585), np.int32(84)], [np.int32(585), np.int32(362)], [np.int32(93), np.int32(362)]], 'NBC', np.float64(0.9981634795624436)), ([[np.int32(664), np.int32(112)], [np.int32(1385), np.int32(112)], [np.int32(1385), 375], [np.int32(664), 375]], '123L', np.float64(0.8194072842597961))]
+[2026-01-18 14:11:36,826][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'NBC' (conf: 1.00)
+[2026-01-18 14:11:36,826][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '123L' (conf: 0.82)
+[2026-01-18 14:11:36,827][ultralytics.yolo.v8.detect.predict][INFO] - Combined 2 text blocks: 'NBC123L' (avg conf: 0.91)
+[2026-01-18 14:11:36,828][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'NBC123L' (det conf: 0.91)
+[2026-01-18 14:11:36,830][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'NBC123L', Processed: True, Frame: 27/1
+[2026-01-18 14:11:37,088][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0028_*.jpg
+[2026-01-18 14:11:37,097][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (375, 1475, 3)
+[2026-01-18 14:11:46,444][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(96), np.int32(85)], [np.int32(597), np.int32(85)], [np.int32(597), np.int32(368)], [np.int32(96), np.int32(368)]], 'NBC', np.float64(0.9919718423247196)), ([[np.int32(693), np.int32(109)], [np.int32(1426), np.int32(109)], [np.int32(1426), 375], [np.int32(693), 375]], '123L', np.float64(0.584672212600708))]
+[2026-01-18 14:11:46,444][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'NBC' (conf: 0.99)
+[2026-01-18 14:11:46,445][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '123L' (conf: 0.58)
+[2026-01-18 14:11:46,446][ultralytics.yolo.v8.detect.predict][INFO] - Combined 2 text blocks: 'NBC123L' (avg conf: 0.79)
+[2026-01-18 14:11:46,447][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'NBC123L' (det conf: 0.92)
+[2026-01-18 14:11:46,451][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'NBC123L', Processed: True, Frame: 28/1
+[2026-01-18 14:11:46,720][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0029_*.jpg
+[2026-01-18 14:11:46,728][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (375, 1552, 3)
+[2026-01-18 14:11:56,169][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(119), np.int32(136)], [np.int32(632), np.int32(136)], [np.int32(632), 375], [np.int32(119), 375]], 'NBC', np.float64(0.9388832402877673)), ([[np.int32(741), np.int32(105)], [np.int32(1473), np.int32(105)], [np.int32(1473), 375], [np.int32(741), 375]], '1234', np.float64(0.8824112157051179))]
+[2026-01-18 14:11:56,170][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'NBC' (conf: 0.94)
+[2026-01-18 14:11:56,171][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '1234' (conf: 0.88)
+[2026-01-18 14:11:56,172][ultralytics.yolo.v8.detect.predict][INFO] - Combined 2 text blocks: 'NBC1234' (avg conf: 0.91)
+[2026-01-18 14:11:56,172][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'NBC1234' (det conf: 0.92)
+[2026-01-18 14:11:56,174][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'NBC1234', Processed: True, Frame: 29/1
+[2026-01-18 14:11:56,440][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0030_*.jpg
+[2026-01-18 14:11:56,450][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (375, 1502, 3)
+[2026-01-18 14:12:05,930][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(113), np.int32(110)], [np.int32(1438), np.int32(110)], [np.int32(1438), 375], [np.int32(113), 375]], 'NBC 1234', np.float64(0.9675952362221939))]
+[2026-01-18 14:12:05,931][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'NBC 1234' (conf: 0.97)
+[2026-01-18 14:12:05,932][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'NBC1234' (det conf: 0.91)
+[2026-01-18 14:12:05,933][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'NBC1234', Processed: True, Frame: 30/1
+[2026-01-18 14:12:06,199][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0031_*.jpg
+[2026-01-18 14:12:06,208][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (375, 1577, 3)
+[2026-01-18 14:12:16,312][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR Raw results: [([[np.int32(122), np.int32(106)], [np.int32(639), np.int32(106)], [np.int32(639), 375], [np.int32(122), 375]], 'NBC', np.float64(0.9978367836470294)), ([[np.int32(750), np.int32(102)], [np.int32(1518), np.int32(102)], [np.int32(1518), 375], [np.int32(750), 375]], '1234', np.float64(0.9998989701271057))]
+[2026-01-18 14:12:16,318][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: 'NBC' (conf: 1.00)
+[2026-01-18 14:12:16,324][ultralytics.yolo.v8.detect.predict][INFO] - OCR Detected: '1234' (conf: 1.00)
+[2026-01-18 14:12:16,331][ultralytics.yolo.v8.detect.predict][INFO] - Combined 2 text blocks: 'NBC1234' (avg conf: 1.00)
+[2026-01-18 14:12:16,333][ultralytics.yolo.v8.detect.predict][INFO] - OCR Result: 'NBC1234' (det conf: 0.92)
+[2026-01-18 14:12:16,338][ultralytics.yolo.v8.detect.predict][INFO] - OCR Debug - Text: 'NBC1234', Processed: True, Frame: 31/1
+[2026-01-18 14:12:16,827][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0032_*.jpg
+[2026-01-18 14:12:16,845][ultralytics.yolo.v8.detect.predict][INFO] - OCR Preprocessed image size: (375, 2357, 3)

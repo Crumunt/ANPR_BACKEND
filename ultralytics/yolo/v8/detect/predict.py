@@ -45,6 +45,51 @@ PLATE_WHITELIST_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 PLATE_MIN_LENGTH = 4
 PLATE_MAX_LENGTH = 10
 
+# OCR Quality thresholds
+MIN_PLATE_AREA = 2000  # Minimum plate area in pixels
+MIN_ASPECT_RATIO = 2.0  # Minimum width/height ratio for valid plates
+BLUR_THRESHOLD = 150  # Laplacian variance threshold for blur detection
+TARGET_HEIGHT = 150  # Target height for plate image (128-192 range optimal)
+MIN_HEIGHT_FOR_UPSCALE = 100  # Upscale if height below this
+CROP_PADDING = 15  # Padding around detection box
+
+# ROI extraction bounds (to exclude stickers/borders)
+ROI_VERTICAL_START = 0.15  # Start at 15% from top
+ROI_VERTICAL_END = 0.65  # End at 65% from top
+ROI_HORIZONTAL_START = 0.05  # Start at 5% from left
+ROI_HORIZONTAL_END = 0.95  # End at 95% from left
+
+# Character mapping for common OCR errors (embossed plate artifacts)
+CHARACTER_MAPPING = {
+    'Y': 'X',  # Embossed plate shadow artifact
+    'O': '0',  # Letter O often confused with zero
+    'I': '1',  # Letter I often confused with one
+    'S': '5',  # S sometimes confused with 5
+    'B': '8',  # B sometimes confused with 8
+    'G': '6',  # G sometimes confused with 6
+}
+
+# Noise text patterns to filter out (registration stickers, province text)
+NOISE_PATTERNS = [
+    r'20\d{2}',  # Year patterns like 2013, 2024 (embedded in text)
+    r'LTO',
+    r'REPUBLIKA',
+    r'PILIPINAS',
+    r'PHILIPPINES',
+    r'REGISTRATION',
+    r'VALID',
+    r'UNTIL',
+    r'MOTOR',
+    r'VEHICLE',
+    r'OFFICE',
+    r'REGION',
+    r'NCR',
+    r'CAR',
+    r'TRUCK',
+    r'MC',
+    r'REG',
+]
+
 
 def clean_plate_text(text: str) -> Tuple[str, bool]:
     """
@@ -215,6 +260,177 @@ def get_ocr_reader():
     return _ocr_reader
 
 
+def extract_plate_roi(img: np.ndarray) -> np.ndarray:
+    """
+    Extract the main plate text region, excluding stickers and borders.
+    
+    Crops to the central region where actual plate text is located,
+    excluding registration stickers (top), LTO text, and border elements.
+    
+    ROI bounds:
+    - Vertical: 15% to 65% (excludes top stickers and bottom border)
+    - Horizontal: 5% to 95% (excludes left/right borders)
+    
+    Args:
+        img: Input plate image (BGR or grayscale).
+    
+    Returns:
+        np.ndarray: Cropped ROI containing main plate text.
+    """
+    h, w = img.shape[:2]
+    
+    # Calculate ROI bounds
+    y_start = int(h * ROI_VERTICAL_START)
+    y_end = int(h * ROI_VERTICAL_END)
+    x_start = int(w * ROI_HORIZONTAL_START)
+    x_end = int(w * ROI_HORIZONTAL_END)
+    
+    # Ensure minimum dimensions
+    if y_end - y_start < 20:
+        y_start = 0
+        y_end = h
+    if x_end - x_start < 40:
+        x_start = 0
+        x_end = w
+    
+    # Extract ROI
+    roi = img[y_start:y_end, x_start:x_end]
+    
+    return roi
+
+
+def enforce_minimum_resolution(img: np.ndarray) -> np.ndarray:
+    """
+    Upscale image if height is below minimum threshold.
+    
+    Small plate crops lose character detail. This ensures minimum
+    resolution before other preprocessing steps.
+    
+    Args:
+        img: Input image.
+    
+    Returns:
+        np.ndarray: Image with enforced minimum resolution.
+    """
+    h, w = img.shape[:2]
+    
+    if h < MIN_HEIGHT_FOR_UPSCALE:
+        # Calculate scale to reach target height
+        scale = TARGET_HEIGHT / h
+        new_width = int(w * scale)
+        new_height = TARGET_HEIGHT
+        
+        img = cv2.resize(
+            img,
+            (new_width, new_height),
+            interpolation=cv2.INTER_CUBIC
+        )
+    
+    return img
+
+
+def apply_character_mapping(text: str) -> str:
+    """
+    Apply character mapping to fix common OCR errors.
+    
+    Maps commonly confused characters based on context and
+    known embossed plate artifacts.
+    
+    Args:
+        text: OCR output text.
+    
+    Returns:
+        str: Text with character mappings applied.
+    """
+    # Only apply certain mappings in numeric context
+    result = []
+    for i, char in enumerate(text):
+        # Check if we're in a likely numeric section (surrounded by digits)
+        is_numeric_context = False
+        if i > 0 and i < len(text) - 1:
+            prev_is_digit = text[i-1].isdigit()
+            next_is_digit = text[i+1].isdigit()
+            is_numeric_context = prev_is_digit or next_is_digit
+        
+        # Apply mapping only for certain characters in numeric context
+        if is_numeric_context and char in ['O', 'I', 'S', 'B', 'G']:
+            result.append(CHARACTER_MAPPING.get(char, char))
+        elif char == 'Y':  # Always map Y to X (shadow artifact)
+            result.append('X')
+        else:
+            result.append(char)
+    
+    return ''.join(result)
+
+
+def sanitize_ocr_output(text: str) -> str:
+    """
+    Remove noise text from OCR output.
+    
+    Filters out registration sticker text, LTO markings,
+    province names, and other non-plate text.
+    
+    Args:
+        text: Raw OCR output.
+    
+    Returns:
+        str: Sanitized text with noise removed.
+    """
+    if not text:
+        return ""
+    
+    result = text.upper()
+    
+    # Remove noise patterns
+    for pattern in NOISE_PATTERNS:
+        result = re.sub(pattern, '', result, flags=re.IGNORECASE)
+    
+    # Clean up extra spaces and non-alphanumeric
+    result = re.sub(r'[^A-Z0-9]', '', result)
+    
+    return result.strip()
+
+
+def check_plate_quality(img: np.ndarray) -> Tuple[bool, str]:
+    """
+    Check if plate image meets quality thresholds.
+    
+    Validates:
+    - Minimum area
+    - Aspect ratio (plates are typically wider than tall)
+    - Blur detection using Laplacian variance
+    
+    Args:
+        img: Plate image to check.
+    
+    Returns:
+        Tuple[bool, str]: (is_valid, reason)
+    """
+    h, w = img.shape[:2]
+    area = h * w
+    
+    # Check minimum area
+    if area < MIN_PLATE_AREA:
+        return False, f"Area too small: {area} < {MIN_PLATE_AREA}"
+    
+    # Check aspect ratio
+    aspect_ratio = w / h if h > 0 else 0
+    if aspect_ratio < MIN_ASPECT_RATIO:
+        return False, f"Aspect ratio invalid: {aspect_ratio:.2f} < {MIN_ASPECT_RATIO}"
+    
+    # Check blur using Laplacian variance
+    if len(img.shape) == 3:
+        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    else:
+        gray = img
+    
+    laplacian_var = cv2.Laplacian(gray, cv2.CV_64F).var()
+    if laplacian_var < BLUR_THRESHOLD:
+        return False, f"Image too blurry: {laplacian_var:.2f} < {BLUR_THRESHOLD}"
+    
+    return True, "OK"
+
+
 def preprocess_plate_image(
     img: np.ndarray,
     enable_upscale: bool = True,
@@ -223,6 +439,7 @@ def preprocess_plate_image(
     enable_blur: bool = False,
     enable_sharpen: bool = True,
     enable_adaptive_threshold: bool = False,
+    enable_roi_extraction: bool = True,
     min_width: int = 150,
     scale_factor: float = 2.0,
     clahe_clip_limit: float = 2.0,
@@ -234,25 +451,28 @@ def preprocess_plate_image(
     """
     Apply preprocessing to license plate image for improved OCR.
     
-    NOTE: PaddleOCR works best with COLOR images (BGR format).
+    NOTE: EasyOCR works best with COLOR images (BGR format).
     Grayscale conversion is disabled by default.
     
     Preprocessing pipeline:
-    1. Image upscaling (critical for small plates)
-    2. Optional: Sharpening for clearer characters
-    3. Optional: Grayscale conversion (disabled by default)
-    4. Optional: CLAHE contrast enhancement
-    5. Optional: Gaussian blur for noise reduction
-    6. Optional: Adaptive thresholding
+    1. ROI extraction (excludes stickers/borders) - NEW
+    2. Resolution enforcement (upscale if < 100px height) - NEW
+    3. Image upscaling (critical for small plates)
+    4. Optional: Sharpening for clearer characters
+    5. Optional: Grayscale conversion (disabled by default)
+    6. Optional: CLAHE contrast enhancement
+    7. Optional: Gaussian blur for noise reduction
+    8. Optional: Adaptive thresholding
     
     Args:
         img: Input BGR image (cropped plate region).
         enable_upscale: Upscale image to improve OCR accuracy.
-        convert_grayscale: Convert to grayscale (disabled by default for PaddleOCR).
+        convert_grayscale: Convert to grayscale (disabled by default for EasyOCR).
         enable_clahe: Apply CLAHE contrast enhancement (requires grayscale).
         enable_blur: Apply Gaussian blur for noise reduction.
         enable_sharpen: Apply sharpening to make text clearer.
         enable_adaptive_threshold: Apply adaptive thresholding.
+        enable_roi_extraction: Extract central ROI to exclude stickers/borders.
         min_width: Minimum width for upscaling (pixels).
         scale_factor: Scale factor for upscaling (2.0-3.0 recommended).
         clahe_clip_limit: CLAHE clip limit parameter.
@@ -266,7 +486,16 @@ def preprocess_plate_image(
     """
     processed = img.copy()
     
-    # Upscale image FIRST for better character recognition
+    # STEP 1: Extract ROI to exclude registration stickers and borders
+    if enable_roi_extraction:
+        processed = extract_plate_roi(processed)
+        if processed.size == 0:
+            processed = img.copy()  # Fallback to original if ROI extraction fails
+    
+    # STEP 2: Enforce minimum resolution before other processing
+    processed = enforce_minimum_resolution(processed)
+    
+    # STEP 3: Upscale image for better character recognition
     if enable_upscale:
         h, w = processed.shape[:2]
         
@@ -473,15 +702,22 @@ def ocr_image(
             logger.warning(f"Invalid coordinates: ({x1}, {y1}, {x2}, {y2})")
             return ""
         
-        # Ensure coordinates are within image bounds
+        # Ensure coordinates are within image bounds with padding
         h, w = img.shape[:2]
-        x1 = max(0, x1)
-        y1 = max(0, y1)
-        x2 = min(w, x2)
-        y2 = min(h, y2)
+        x1 = max(0, x1 - CROP_PADDING)
+        y1 = max(0, y1 - CROP_PADDING)
+        x2 = min(w, x2 + CROP_PADDING)
+        y2 = min(h, y2 + CROP_PADDING)
         
         # Crop the license plate region
         cropped = img[y1:y2, x1:x2]
+        
+        # Check plate quality before processing
+        is_quality_ok, quality_reason = check_plate_quality(cropped)
+        if not is_quality_ok:
+            if debug:
+                logger.info(f"Plate quality check failed: {quality_reason}")
+            # Continue anyway but log the issue
         
         # Check if cropped region is valid
         if cropped.size == 0:
@@ -574,6 +810,12 @@ def ocr_image(
             
             # Remove common OCR noise characters but keep alphanumeric and hyphen
             cleaned_text = re.sub(r'[^A-Z0-9\-]', '', cleaned_text)
+            
+            # Apply post-processing sanitization to remove noise text
+            cleaned_text = sanitize_ocr_output(cleaned_text)
+            
+            # Apply character mapping for common OCR errors
+            cleaned_text = apply_character_mapping(cleaned_text)
             
             # Skip empty results after cleaning
             if not cleaned_text:
