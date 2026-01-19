@@ -11,41 +11,52 @@ git clone https://github.com/MuhammadMoinFaisal/Automatic_Number_Plate_Detection
 ```
 cd Automatic_Number_Plate_Detection_Recognition_YOLOv8
 ```
-- Install the dependecies
-```
-pip install -e '.[dev]'
 
+- Create and activate a virtual environment
 ```
-
-- Setting the Directory.
-```
-cd ultralytics/yolo/v8/detect
+python -m venv .venv
 ```
 
+**Windows:**
+```
+.venv\Scripts\activate
+```
 
-- Downloading a Weights from the Google Drive
+**Linux/macOS:**
+```
+source .venv/bin/activate
+```
+
+- Install the dependencies
+```
+pip install -r requirements.txt
+```
+
+- Downloading Weights from Google Drive
 ```
 gdown "https://drive.google.com/uc?id=1dIyJooVaowaNUj0R1Q-HUnu-utiGsEj8&confirm=t"
 ```
-- Downloading a Sample Video from the Google Drive
+
+- Downloading a Sample Video from Google Drive
 ```
 gdown "https://drive.google.com/uc?id=1P-oVR0J35Dw40lzw47sE19oADSW-tyb1&confirm=t"
-
-```
-- Run the code with mentioned command below (For Licence Plate Detection).
-```
-python predict.py model='best.pt' source='demo.mp4'
 ```
 
-- For Licence Plate Detection and Recognition
+- Run the code with the command below (For Licence Plate Detection and Recognition)
 
-- Download the Updated predict.py file from the drive
+**Using a video file:**
 ```
-gdown "https://drive.google.com/uc?id=1S6GkQcDq8W0ThaUeZ708UegHIRiVWzTo&confirm=t"
+py run_prediction.py --model best.pt --source demo.mp4
 ```
-- Run the code with mentioned command below (For Licence Plate Detection and Recognition).
+
+**Using a webcam (source 0, 1, etc.):**
 ```
-python predict.py model='best.pt' source='demo.mp4'
+py run_prediction.py --model best.pt --source 1
+```
+
+**Using an image:**
+```
+py run_prediction.py --model best.pt --source image.jpg
 ```
 
 ### RESULTS
