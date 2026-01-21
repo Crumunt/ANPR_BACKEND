@@ -34,6 +34,15 @@ from ultralytics.yolo.utils import DEFAULT_CONFIG, ROOT, ops
 from ultralytics.yolo.utils.checks import check_imgsz
 from ultralytics.yolo.utils.plotting import Annotator, colors, save_one_box
 
+# Import ALPR stabilization pipeline components
+from ultralytics.yolo.v8.detect.alpr_pipeline import (
+    ALPRPipeline, ALPRPipelineFactory, PipelineConfig, PlateResult
+)
+from ultralytics.yolo.v8.detect.plate_tracker import PlateTracker, TrackedPlate
+from ultralytics.yolo.v8.detect.bbox_smoother import AdaptiveBBoxSmoother
+from ultralytics.yolo.v8.detect.temporal_voting import EditDistanceVoter
+from ultralytics.yolo.v8.detect.plate_postprocessor import PlatePostProcessor
+
 # Configure logging
 logger = logging.getLogger(__name__)
 
@@ -57,7 +66,16 @@ CROP_PADDING = 15  # Padding around detection box
 ROI_VERTICAL_START = 0.15  # Start at 15% from top
 ROI_VERTICAL_END = 0.65  # End at 65% from top
 ROI_HORIZONTAL_START = 0.05  # Start at 5% from left
-ROI_HORIZONTAL_END = 0.95  # End at 95% from left
+ROI_HORIZONTAL_END = 0.95  # End at 95% from right
+
+# ALPR Pipeline Configuration (Stabilization System)
+ALPR_PIPELINE_ENABLED = True  # Enable the full stabilization pipeline
+ALPR_REGION = 'PH'  # Region code for plate format validation
+ALPR_VOTING_WINDOW = 15  # Frames for temporal voting
+ALPR_MIN_VOTES = 5  # Minimum votes for consensus
+ALPR_CONSENSUS_THRESHOLD = 0.5  # Percentage needed for consensus
+ALPR_SMOOTHING_ALPHA = 0.7  # Bounding box smoothing factor (0.0-1.0)
+ALPR_BBOX_PADDING = 0.08  # Padding percentage for bounding boxes
 
 # Character mapping for common OCR errors (embossed plate artifacts)
 CHARACTER_MAPPING = {
@@ -1116,6 +1134,31 @@ class DetectionPredictor(BasePredictor):
         self.save_ocr_debug_images = getattr(cfg, 'save_ocr_debug_images', True)
         self.ocr_debug_counter = 0  # Counter for unique filenames
         self.ocr_debug_dir = None  # Will be set when save_dir is available
+        
+        # ====== ALPR Stabilization Pipeline ======
+        self.alpr_enabled = getattr(cfg, 'alpr_pipeline_enabled', ALPR_PIPELINE_ENABLED)
+        if self.alpr_enabled:
+            # Create pipeline configuration
+            pipeline_config = PipelineConfig(
+                region=getattr(cfg, 'alpr_region', ALPR_REGION),
+                voting_window=getattr(cfg, 'alpr_voting_window', ALPR_VOTING_WINDOW),
+                min_votes=getattr(cfg, 'alpr_min_votes', ALPR_MIN_VOTES),
+                consensus_threshold=getattr(cfg, 'alpr_consensus_threshold', ALPR_CONSENSUS_THRESHOLD),
+                smoothing_alpha=getattr(cfg, 'alpr_smoothing_alpha', ALPR_SMOOTHING_ALPHA),
+                bbox_padding=getattr(cfg, 'alpr_bbox_padding', ALPR_BBOX_PADDING),
+                min_ocr_confidence=0.3,
+                use_edit_distance=True,
+                use_adaptive_smoothing=True,
+                enable_correction=True,
+                strict_validation=False
+            )
+            
+            # Initialize ALPR pipeline (OCR function will be set later)
+            self.alpr_pipeline = ALPRPipeline(pipeline_config, ocr_func=None)
+            logger.info(f"ALPR stabilization pipeline enabled (region={pipeline_config.region})")
+        else:
+            self.alpr_pipeline = None
+            logger.info("ALPR pipeline disabled - using legacy OCR processing")
 
     def get_annotator(self, img) -> Annotator:
         """
@@ -1187,6 +1230,173 @@ class DetectionPredictor(BasePredictor):
         except Exception as e:
             logger.error(f"Failed to export JSON: {e}")
             return None
+
+    def _create_ocr_wrapper(self):
+        """
+        Create an OCR function wrapper for the ALPR pipeline.
+        
+        Returns:
+            Callable: OCR function compatible with ALPR pipeline
+        """
+        def ocr_wrapper(img, bbox, min_confidence):
+            """OCR wrapper for ALPR pipeline."""
+            self.ocr_debug_counter += 1
+            
+            result = ocr_image(
+                img,
+                bbox,
+                min_confidence=min_confidence,
+                enable_upscale=True,
+                enable_sharpen=True,
+                has_ph_plates=False,
+                debug=False,  # Reduce noise in logs
+                save_debug_images=self.save_ocr_debug_images,
+                debug_dir=self.ocr_debug_dir,
+                debug_counter=self.ocr_debug_counter
+            )
+            
+            return result
+        
+        return ocr_wrapper
+    
+    def _process_with_alpr_pipeline(
+        self,
+        im0: np.ndarray,
+        det: torch.Tensor,
+        frame: int,
+        current_time: datetime,
+        gn: torch.Tensor
+    ) -> List[PlateResult]:
+        """
+        Process detections through the ALPR stabilization pipeline.
+        
+        This method:
+        1. Converts detections to pipeline format
+        2. Updates the tracker
+        3. Performs smoothed OCR
+        4. Applies temporal voting
+        5. Post-processes results
+        
+        Args:
+            im0: Original image (BGR)
+            det: Detection tensor from YOLO
+            frame: Current frame number
+            current_time: Current timestamp
+            gn: Normalization gain tensor
+        
+        Returns:
+            List[PlateResult]: Stabilized plate results
+        """
+        # Set OCR function if not already set
+        if self.alpr_pipeline.ocr_func is None:
+            self.alpr_pipeline.set_ocr_function(self._create_ocr_wrapper())
+        
+        # Convert detections to pipeline format
+        detections = []
+        for *xyxy, conf, cls in det:
+            bbox = [float(x) for x in xyxy]
+            detections.append({
+                'bbox': bbox,
+                'confidence': float(conf),
+                'class': int(cls)
+            })
+        
+        # Only process OCR on skip interval frames
+        should_process_ocr = (self.frame_counter % self.frame_skip == 0)
+        
+        # Process through ALPR pipeline
+        results = self.alpr_pipeline.process_frame(
+            im0,
+            detections,
+            frame,
+            perform_ocr=should_process_ocr
+        )
+        
+        # Log and save results
+        for result in results:
+            if result.plate_text and result.is_finalized:
+                # Log finalized plates to JSON
+                if self.save_json:
+                    detection_entry = {
+                        "plate_text": result.plate_text,
+                        "confidence": result.confidence,
+                        "bbox": [float(x) for x in result.bbox],
+                        "frame_number": frame,
+                        "is_valid_format": result.format_name is not None,
+                        "format_name": result.format_name,
+                        "track_id": result.track_id,
+                        "raw_ocr_text": result.ocr_raw,
+                        "timestamp": current_time.isoformat(),
+                        "is_finalized": result.is_finalized
+                    }
+                    
+                    # Only add if not already logged (check by track_id)
+                    if not any(d.get('track_id') == result.track_id and d.get('is_finalized')
+                              for d in self.detections_log):
+                        self.detections_log.append(detection_entry)
+                        logger.info(
+                            f"[ALPR] Finalized plate: Track {result.track_id} = "
+                            f"'{result.plate_text}' (conf={result.confidence:.2f})"
+                        )
+                
+                # Log to OCR text file
+                if self.save_ocr_log and self.ocr_log_path:
+                    log_ocr_result(
+                        log_file_path=self.ocr_log_path,
+                        bbox=[float(x) for x in result.bbox],
+                        raw_ocr=result.ocr_raw,
+                        clean_ocr=result.plate_text,
+                        confidence=result.confidence,
+                        frame_index=frame,
+                        timestamp=current_time
+                    )
+        
+        return results
+    
+    def _draw_alpr_result(self, result: PlateResult, im0: np.ndarray):
+        """
+        Draw ALPR pipeline result on image.
+        
+        Args:
+            result: PlateResult from ALPR pipeline
+            im0: Image to draw on
+        """
+        if not (self.args.save or self.args.save_crop or self.args.show):
+            return
+        
+        # Get bounding box (use smoothed bbox)
+        xyxy = result.bbox
+        
+        # Format display label
+        if result.plate_text:
+            if result.is_finalized:
+                # Finalized - show with checkmark
+                display_label = f"[OK] PLATE: {result.plate_text} ({result.confidence:.2f})"
+            else:
+                # Not finalized - show current best guess
+                display_label = f"PLATE: {result.plate_text} ({result.confidence:.2f})"
+        else:
+            # No OCR result yet
+            display_label = f"PLATE: ... ({result.confidence:.2f})"
+        
+        # Add track ID to label for debugging
+        display_label = f"T{result.track_id}: {display_label}"
+        
+        # Limit label length
+        max_label_length = 50
+        if len(display_label) > max_label_length:
+            display_label = display_label[:max_label_length-3] + "..."
+        
+        # Choose color based on finalization status
+        if result.is_finalized:
+            color = (0, 255, 0)  # Green for finalized
+        elif result.plate_text:
+            color = (0, 255, 255)  # Yellow for in-progress
+        else:
+            color = (255, 0, 0)  # Blue for no OCR yet
+        
+        # Draw bounding box and label
+        self.annotator.box_label(xyxy, display_label, color=color)
 
     def preprocess(self, img):
         """
@@ -1344,6 +1554,20 @@ class DetectionPredictor(BasePredictor):
             self.ocr_debug_dir.mkdir(parents=True, exist_ok=True)
             logger.info(f"OCR debug images will be saved to: {self.ocr_debug_dir}")
         
+        # ====== ALPR Pipeline Processing ======
+        if self.alpr_enabled and self.alpr_pipeline is not None:
+            # Process detections through the stabilization pipeline
+            plate_results = self._process_with_alpr_pipeline(
+                im0, det, frame, current_time, gn
+            )
+            
+            # Draw results from ALPR pipeline
+            for result in plate_results:
+                self._draw_alpr_result(result, im0)
+            
+            return log_string
+        
+        # ====== Legacy Processing (when ALPR pipeline is disabled) ======
         for *xyxy, conf, cls in reversed(det):
             # Convert bbox to list for JSON
             bbox_coords = [float(x) for x in xyxy]
@@ -1526,6 +1750,14 @@ def predict(cfg):
         logger.info(f"Frame skipping enabled: Processing every {frame_skip} frame(s)")
         logger.info(f"Expected performance boost: ~{((frame_skip-1)/frame_skip)*100:.0f}% reduction in OCR calls")
     
+    # Log ALPR pipeline configuration
+    alpr_enabled = getattr(cfg, 'alpr_pipeline_enabled', ALPR_PIPELINE_ENABLED)
+    if alpr_enabled:
+        logger.info("=" * 60)
+        logger.info("ALPR Stabilization Pipeline ENABLED")
+        logger.info("Features: Tracking + BBox Smoothing + Temporal Voting + Post-Processing")
+        logger.info("=" * 60)
+    
     # Create and run predictor
     predictor = DetectionPredictor(cfg)
     
@@ -1553,6 +1785,17 @@ def predict(cfg):
         json_path = predictor.export_detections_json()
         if json_path:
             logger.info(f"Detection summary: {len(predictor.detections_log)} unique plates")
+    
+    # Log ALPR pipeline statistics if enabled
+    if predictor.alpr_enabled and predictor.alpr_pipeline is not None:
+        stats = predictor.alpr_pipeline.get_statistics()
+        logger.info("=" * 60)
+        logger.info("ALPR Pipeline Statistics:")
+        logger.info(f"  Total frames processed: {stats['frame_count']}")
+        logger.info(f"  Total detections: {stats['total_detections']}")
+        logger.info(f"  Total tracks created: {stats['total_tracks_created']}")
+        logger.info(f"  Finalized plates: {stats['finalized_plates']}")
+        logger.info("=" * 60)
 
 
 if __name__ == "__main__":

@@ -1,49 +1,61 @@
-# Ultralytics requirements
+# Ultralytics YOLO License Plate Detection & Recognition
 # Usage: pip install -r requirements.txt
+#
+# CUDA/GPU Support (NVIDIA RTX 3050):
+#   For GPU acceleration, install PyTorch with CUDA support:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#
+# CPU-only (if no GPU):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 
-# Base ----------------------------------------
+# ============================================
+# Core Dependencies
+# ============================================
 hydra-core>=1.2.0
-matplotlib>=3.2.2
-numpy>=1.18.5
-opencv-python>=4.1.1
-Pillow>=7.1.2
-PyYAML>=5.3.1
-requests>=2.23.0
-scipy>=1.4.1
-torch>=1.7.0
-torchvision>=0.8.1
+matplotlib>=3.3.0
+# NumPy 2.x has breaking changes, stay on 1.x
+numpy>=1.21.0,<2.0.0
+opencv-python>=4.6.0
+Pillow>=9.0.0
+PyYAML>=6.0
+requests>=2.28.0
+scipy>=1.9.0
 tqdm>=4.64.0
 
-# Logging -------------------------------------
-tensorboard>=2.4.1
-# clearml
-# comet
+# ============================================
+# PyTorch (CUDA 12.1 for RTX 3050)
+# ============================================
+# Install separately with CUDA support:
+#   pip install torch>=2.0.0 torchvision>=0.15.0 --index-url https://download.pytorch.org/whl/cu121
+#
+# Or for CUDA 11.8:
+#   pip install torch>=2.0.0 torchvision>=0.15.0 --index-url https://download.pytorch.org/whl/cu118
+torch>=2.0.0
+torchvision>=0.15.0
 
-# Plotting ------------------------------------
-pandas>=1.1.4
-seaborn>=0.11.0
+# ============================================
+# OCR - License Plate Text Recognition
+# ============================================
+# Primary OCR engine (supports GPU acceleration)
+easyocr>=1.7.0
 
-# Export --------------------------------------
-# coremltools>=6.0  # CoreML export
-# onnx>=1.12.0  # ONNX export
-# onnx-simplifier>=0.4.1  # ONNX simplifier
-# nvidia-pyindex  # TensorRT export
-# nvidia-tensorrt  # TensorRT export
-# scikit-learn==0.19.2  # CoreML quantization
-# tensorflow>=2.4.1  # TF exports (-cpu, -aarch64, -macos)
-# tensorflowjs>=3.9.0  # TF.js export
-# openvino-dev  # OpenVINO export
+# ============================================
+# Logging & Visualization
+# ============================================
+tensorboard>=2.12.0
+pandas>=1.5.0
+seaborn>=0.12.0
 
-# Extras --------------------------------------
-ipython  # interactive notebook
-psutil  # system utilization
-thop>=0.1.1  # FLOPs computation
-# albumentations>=1.0.3
-# pycocotools>=2.0.6  # COCO mAP
-# roboflow
+# ============================================
+# Development & Utilities
+# ============================================
+# System monitoring for resource tracking
+psutil>=5.9.0
+GitPython>=3.1.30
 
-# OCR (License Plate Recognition) -------------
-easyocr>=1.7.0  # Text recognition for license plates
-
-# HUB -----------------------------------------
-GitPython>=3.1.24
+# ============================================
+# Optional: Export Formats (uncomment if needed)
+# ============================================
+# onnx>=1.14.0
+# onnx-simplifier>=0.4.30
+# openvino-dev>=2023.0.0
