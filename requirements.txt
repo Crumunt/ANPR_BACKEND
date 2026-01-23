@@ -19,7 +19,6 @@ opencv-python>=4.6.0
 Pillow>=9.0.0
 PyYAML>=6.0
 requests>=2.28.0
-scipy>=1.9.0
 tqdm>=4.64.0
 
 # ============================================
@@ -52,6 +51,25 @@ seaborn>=0.12.0
 # System monitoring for resource tracking
 psutil>=5.9.0
 GitPython>=3.1.30
+
+# ============================================
+# PyTorch Utilities
+# ============================================
+# FLOP counter for model profiling
+thop>=0.1.1
+
+# ============================================
+# Build & Package Management
+# ============================================
+# Required for package metadata and version checking
+setuptools>=65.5.1
+packaging>=21.0
+
+# ============================================
+# Optional: Jupyter/Colab Support
+# ============================================
+# Required for hub functionality in Jupyter/Colab environments
+ipython>=8.0.0
 
 # ============================================
 # Optional: Export Formats (uncomment if needed)
