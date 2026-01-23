@@ -4513,3 +4513,33 @@
 [2026-01-21 18:39:31,158][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0023_*.jpg
 [2026-01-21 18:39:38,575][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0024_*.jpg
 [2026-01-21 18:39:46,313][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0025_*.jpg
+[2026-01-23 11:31:05,644][ultralytics.yolo.v8.detect.predict][INFO] - CUDA not available, forcing CPU device
+[2026-01-23 11:31:05,678][ultralytics.yolo.v8.detect.predict][INFO] - ============================================================
+[2026-01-23 11:31:05,678][ultralytics.yolo.v8.detect.predict][INFO] - ALPR Stabilization Pipeline ENABLED
+[2026-01-23 11:31:05,679][ultralytics.yolo.v8.detect.predict][INFO] - Features: Tracking + BBox Smoothing + Temporal Voting + Post-Processing
+[2026-01-23 11:31:05,680][ultralytics.yolo.v8.detect.predict][INFO] - ============================================================
+[2026-01-23 11:31:09,081][ultralytics.yolo.v8.detect.bbox_smoother][INFO] - BBoxSmoother initialized: alpha=0.7, padding=8%, min_padding=5px
+[2026-01-23 11:31:09,081][ultralytics.yolo.v8.detect.temporal_voting][INFO] - TemporalVoter initialized: window=15, min_votes=5, consensus=50%
+[2026-01-23 11:31:09,082][ultralytics.yolo.v8.detect.plate_postprocessor][INFO] - PlatePostProcessor initialized: region=PH, formats=5, correction=True
+[2026-01-23 11:31:09,082][ultralytics.yolo.v8.detect.alpr_pipeline][INFO] - ALPRPipeline initialized with config: region=PH
+[2026-01-23 11:31:09,083][ultralytics.yolo.v8.detect.predict][INFO] - ALPR stabilization pipeline enabled (region=PH)
+[2026-01-23 11:31:38,479][ultralytics.yolo.v8.detect.predict][INFO] - OCR debug images will be saved to: D:\kepstone\test\Automatic_Number_Plate_Detection_Recognition_YOLOv8\runs\detect\train40\ocr_debug
+[2026-01-23 11:31:38,480][ultralytics.yolo.v8.detect.alpr_pipeline][INFO] - OCR function updated
+[2026-01-23 11:31:43,884][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0001_*.jpg
+[2026-01-23 11:31:53,434][ultralytics.yolo.v8.detect.predict][INFO] - CUDA not available - EasyOCR will use CPU
+[2026-01-23 11:31:53,435][ultralytics.yolo.v8.detect.predict][INFO] - Initializing EasyOCR (GPU: False)
+[2026-01-23 11:31:58,485][ultralytics.yolo.v8.detect.predict][INFO] - EasyOCR initialized successfully
+[2026-01-23 11:32:00,594][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0002_*.jpg
+[2026-01-23 11:32:49,072][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0003_*.jpg
+[2026-01-23 11:32:50,437][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0004_*.jpg
+[2026-01-23 11:32:51,325][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0005_*.jpg
+[2026-01-23 11:33:06,451][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0006_*.jpg
+[2026-01-23 11:33:07,225][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0007_*.jpg
+[2026-01-23 11:33:20,183][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0008_*.jpg
+[2026-01-23 11:33:21,005][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0009_*.jpg
+[2026-01-23 11:33:33,530][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0010_*.jpg
+[2026-01-23 11:33:34,271][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0011_*.jpg
+[2026-01-23 11:33:46,954][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0012_*.jpg
+[2026-01-23 11:34:02,376][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0013_*.jpg
+[2026-01-23 11:34:03,245][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0014_*.jpg
+[2026-01-23 11:34:14,513][ultralytics.yolo.v8.detect.predict][INFO] - Saved debug images: plate_0015_*.jpg
