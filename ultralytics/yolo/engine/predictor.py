@@ -147,6 +147,11 @@ class BasePredictor:
                                       transforms=getattr(model.model, 'transforms', None),
                                       vid_stride=self.args.vid_stride)
         self.vid_path, self.vid_writer = [None] * bs, [None] * bs
+        
+        # Ensure imgsz is a list/tuple for unpacking in warmup
+        if isinstance(imgsz, int):
+            imgsz = [imgsz, imgsz]
+        
         model.warmup(imgsz=(1 if pt or model.triton else bs, 3, *imgsz))  # warmup
 
         self.model = model

@@ -60,17 +60,18 @@ preprocessing:
 # ============================================
 camera:
   # Number of cameras (1-2)
-  num_cameras: 1
+  # For two-lane entrance: use 2 cameras
+  num_cameras: 2
   
   # Camera indices to use
-  # For single camera: [0]
-  # For dual cameras: [0, 1]
-  camera_indices: [0]
+  # Lane 0: Gate pass holders (moving vehicles)
+  # Lane 1: Credential check (stopped vehicles)
+  camera_indices: [0, 1]
   
   # Camera names for identification in output
   camera_names:
-    0: "gate_entrance"
-    1: "gate_exit"
+    0: "gate_pass_lane"      # Moving vehicles - continuous flow
+    1: "credential_check_lane"  # Stopped vehicles - manual verification
   
   # Flip webcam feed horizontally (mirror mode)
   flip_webcam: true
@@ -88,10 +89,9 @@ input:
   
   # Process every Nth frame (1 = all frames, 2 = every other frame, etc.)
   # Higher values = faster but may miss some plates
-  # Recommended: 5-10 for real-time webcam on CPU
-  frame_skip: 8
-  
-  # FPS limit (0 = no limit)
+  # IMPORTANT: Set to 2 for gate pass lane (moving vehicles need frequent captures)
+  # For credential check lane (stopped), even higher values would work
+  frame_skip: 2
   fps_limit: 30
 
 # ============================================
@@ -103,14 +103,8 @@ duplicate_prevention:
   
   # Cooldown period in seconds
   # Same plate won't be logged again within this window
-  # Increased to reduce OCR calls on the same vehicle
-  cooldown_seconds: 10
-  
-  # Keep highest confidence reading for same plate
-  keep_highest_confidence: true
-
-# ============================================
-# Output Settings
+  # Optimized for university gate throughput
+  cooldown_seconds: 5
 # ============================================
 output:
   # Output directory for all results

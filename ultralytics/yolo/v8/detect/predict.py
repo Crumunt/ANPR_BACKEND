@@ -57,14 +57,14 @@ PLATE_MAX_LENGTH = 10
 # OCR Quality thresholds
 MIN_PLATE_AREA = 2000  # Minimum plate area in pixels
 MIN_ASPECT_RATIO = 2.0  # Minimum width/height ratio for valid plates
-BLUR_THRESHOLD = 150  # Laplacian variance threshold for blur detection
+BLUR_THRESHOLD = 80  # Laplacian variance threshold (lowered for moving vehicles in gate pass lane)
 TARGET_HEIGHT = 150  # Target height for plate image (128-192 range optimal)
 MIN_HEIGHT_FOR_UPSCALE = 100  # Upscale if height below this
 CROP_PADDING = 15  # Padding around detection box
 
 # ROI extraction bounds (to exclude stickers/borders)
-ROI_VERTICAL_START = 0.15  # Start at 15% from top
-ROI_VERTICAL_END = 0.65  # End at 65% from top
+ROI_VERTICAL_START = 0.10  # Start at 10% from top
+ROI_VERTICAL_END = 0.85  # End at 85% from top (expanded for better character capture)
 ROI_HORIZONTAL_START = 0.05  # Start at 5% from left
 ROI_HORIZONTAL_END = 0.95  # End at 95% from right
 
@@ -78,13 +78,14 @@ ALPR_SMOOTHING_ALPHA = 0.7  # Bounding box smoothing factor (0.0-1.0)
 ALPR_BBOX_PADDING = 0.08  # Padding percentage for bounding boxes
 
 # Character mapping for common OCR errors (embossed plate artifacts)
+# NOTE: Only applied in numeric context to avoid corrupting valid letters
 CHARACTER_MAPPING = {
-    'Y': 'X',  # Embossed plate shadow artifact
-    'O': '0',  # Letter O often confused with zero
-    'I': '1',  # Letter I often confused with one
-    'S': '5',  # S sometimes confused with 5
-    'B': '8',  # B sometimes confused with 8
-    'G': '6',  # G sometimes confused with 6
+    # 'Y': 'X',  # REMOVED: Philippine plates can have valid Y characters
+    'O': '0',  # Letter O often confused with zero (in numeric context)
+    'I': '1',  # Letter I often confused with one (in numeric context)
+    'S': '5',  # S sometimes confused with 5 (in numeric context)
+    'B': '8',  # B sometimes confused with 8 (in numeric context)
+    'G': '6',  # G sometimes confused with 6 (in numeric context)
 }
 
 # Noise text patterns to filter out (registration stickers, province text)
@@ -260,21 +261,32 @@ def initialize_ocr_reader():
 
 # Lazy initialization of OCR reader to avoid import-time GPU checks
 _ocr_reader: Optional[Any] = None
+_ocr_reader_lock = threading.Lock()
 
 
 def get_ocr_reader():
     """
-    Get or initialize the OCR reader singleton.
+    Get or initialize the OCR reader singleton (thread-safe).
     
     Uses lazy initialization to avoid import-time GPU checks.
     The reader is cached globally for reuse across multiple calls.
+    Thread-safe implementation using double-checked locking pattern.
     
     Returns:
-        PaddleOCR: The initialized OCR reader.
+        easyocr.Reader: The initialized OCR reader.
     """
     global _ocr_reader
-    if _ocr_reader is None:
-        _ocr_reader = initialize_ocr_reader()
+    
+    # Fast path - reader already initialized
+    if _ocr_reader is not None:
+        return _ocr_reader
+    
+    # Slow path - need to initialize (thread-safe)
+    with _ocr_reader_lock:
+        # Double-check inside lock (another thread might have initialized it)
+        if _ocr_reader is None:
+            _ocr_reader = initialize_ocr_reader()
+    
     return _ocr_reader
 
 
@@ -371,10 +383,9 @@ def apply_character_mapping(text: str) -> str:
             is_numeric_context = prev_is_digit or next_is_digit
         
         # Apply mapping only for certain characters in numeric context
-        if is_numeric_context and char in ['O', 'I', 'S', 'B', 'G']:
+        # This prevents corrupting valid letters in the plate prefix
+        if is_numeric_context and char in CHARACTER_MAPPING:
             result.append(CHARACTER_MAPPING.get(char, char))
-        elif char == 'Y':  # Always map Y to X (shadow artifact)
-            result.append('X')
         else:
             result.append(char)
     
@@ -784,8 +795,14 @@ def ocr_image(
         # Get OCR reader and perform recognition
         reader = get_ocr_reader()
         
-        # Call EasyOCR - returns list of (bbox, text, confidence)
-        results = reader.readtext(preprocessed)
+        # Call EasyOCR with allowlist for license plate characters
+        # This restricts OCR to only recognize valid plate characters
+        results = reader.readtext(
+            preprocessed,
+            allowlist=PLATE_WHITELIST_CHARS,
+            detail=1,
+            paragraph=False
+        )
         
         # Debug: Log raw OCR results
         if debug:

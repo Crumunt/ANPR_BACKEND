@@ -1,0 +1,147 @@
+{
+  "result_id": "9d889d5e-0928-497a-81d7-23323025ebae",
+  "timestamp": "2026-01-25T19:50:27.507410",
+  "total_detections": 7,
+  "detections": [
+    {
+      "plate_text": "RI83JF",
+      "confidence": 0.8337,
+      "bbox": {
+        "x1": 463.81,
+        "y1": 486.45,
+        "x2": 668.66,
+        "y2": 545.16
+      },
+      "raw_bbox": null,
+      "raw_text": "RF183JF",
+      "timestamp": "2026-01-25T18:31:13.567705",
+      "source_path": "uploads\\9d889d5e-0928-497a-81d7-23323025ebae_20260125_182941_demo.mp4",
+      "frame_number": 12,
+      "track_id": 1,
+      "is_finalized": true,
+      "format_name": null,
+      "voting_stats": {},
+      "request_id": "9d889d5e-0928-497a-81d7-23323025ebae"
+    },
+    {
+      "plate_text": "N894JV",
+      "confidence": 0.8411,
+      "bbox": {
+        "x1": 255.45,
+        "y1": 457.0,
+        "x2": 427.23,
+        "y2": 512.0
+      },
+      "raw_bbox": null,
+      "raw_text": "N894JV",
+      "timestamp": "2026-01-25T18:50:13.438721",
+      "source_path": "uploads\\9d889d5e-0928-497a-81d7-23323025ebae_20260125_182941_demo.mp4",
+      "frame_number": 100,
+      "track_id": 6,
+      "is_finalized": true,
+      "format_name": null,
+      "voting_stats": {},
+      "request_id": "9d889d5e-0928-497a-81d7-23323025ebae"
+    },
+    {
+      "plate_text": "L656XH",
+      "confidence": 0.7895,
+      "bbox": {
+        "x1": 283.83,
+        "y1": 541.58,
+        "x2": 508.45,
+        "y2": 611.1
+      },
+      "raw_bbox": null,
+      "raw_text": "L656XH",
+      "timestamp": "2026-01-25T18:53:14.372285",
+      "source_path": "uploads\\9d889d5e-0928-497a-81d7-23323025ebae_20260125_182941_demo.mp4",
+      "frame_number": 124,
+      "track_id": 9,
+      "is_finalized": true,
+      "format_name": null,
+      "voting_stats": {},
+      "request_id": "9d889d5e-0928-497a-81d7-23323025ebae"
+    },
+    {
+      "plate_text": "0644LX",
+      "confidence": 0.6101,
+      "bbox": {
+        "x1": 490.35,
+        "y1": 355.51,
+        "x2": 643.12,
+        "y2": 401.64
+      },
+      "raw_bbox": null,
+      "raw_text": "4644LX",
+      "timestamp": "2026-01-25T19:09:19.197945",
+      "source_path": "uploads\\9d889d5e-0928-497a-81d7-23323025ebae_20260125_182941_demo.mp4",
+      "frame_number": 244,
+      "track_id": 10,
+      "is_finalized": true,
+      "format_name": null,
+      "voting_stats": {},
+      "request_id": "9d889d5e-0928-497a-81d7-23323025ebae"
+    },
+    {
+      "plate_text": "KBBAR5",
+      "confidence": 0.8376,
+      "bbox": {
+        "x1": 499.74,
+        "y1": 314.41,
+        "x2": 701.7,
+        "y2": 376.84
+      },
+      "raw_bbox": null,
+      "raw_text": "K884RS",
+      "timestamp": "2026-01-25T19:15:56.173831",
+      "source_path": "uploads\\9d889d5e-0928-497a-81d7-23323025ebae_20260125_182941_demo.mp4",
+      "frame_number": 302,
+      "track_id": 12,
+      "is_finalized": true,
+      "format_name": null,
+      "voting_stats": {},
+      "request_id": "9d889d5e-0928-497a-81d7-23323025ebae"
+    },
+    {
+      "plate_text": "GGAHF07",
+      "confidence": 0.8009,
+      "bbox": {
+        "x1": 415.47,
+        "y1": 417.86,
+        "x2": 649.9,
+        "y2": 485.51
+      },
+      "raw_bbox": null,
+      "raw_text": "66HHF07",
+      "timestamp": "2026-01-25T19:21:01.325425",
+      "source_path": "uploads\\9d889d5e-0928-497a-81d7-23323025ebae_20260125_182941_demo.mp4",
+      "frame_number": 334,
+      "track_id": 13,
+      "is_finalized": true,
+      "format_name": null,
+      "voting_stats": {},
+      "request_id": "9d889d5e-0928-497a-81d7-23323025ebae"
+    },
+    {
+      "plate_text": "LGOSH2",
+      "confidence": 0.8282,
+      "bbox": {
+        "x1": 417.16,
+        "y1": 450.22,
+        "x2": 579.55,
+        "y2": 498.59
+      },
+      "raw_bbox": null,
+      "raw_text": "L605HZ",
+      "timestamp": "2026-01-25T19:42:43.258129",
+      "source_path": "uploads\\9d889d5e-0928-497a-81d7-23323025ebae_20260125_182941_demo.mp4",
+      "frame_number": 504,
+      "track_id": 21,
+      "is_finalized": true,
+      "format_name": null,
+      "voting_stats": {},
+      "request_id": "9d889d5e-0928-497a-81d7-23323025ebae"
+    }
+  ]
+}

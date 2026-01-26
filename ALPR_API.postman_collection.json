@@ -1,0 +1,259 @@
+{
+	"info": {
+		"_postman_id": "alpr-api-collection",
+		"name": "ALPR Flask API",
+		"description": "License Plate Detection and Recognition API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/health",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"health"
+					]
+				},
+				"description": "Check if the API server is running"
+			}
+		},
+		{
+			"name": "Detect Single Image (JSON)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": []
+						},
+						{
+							"key": "format",
+							"value": "json",
+							"type": "text"
+						},
+						{
+							"key": "save_local",
+							"value": "true",
+							"type": "text"
+						},
+						{
+							"key": "send_laravel",
+							"value": "false",
+							"type": "text"
+						},
+						{
+							"key": "save_image",
+							"value": "true",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/detect",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"detect"
+					]
+				},
+				"description": "Detect license plates in a single image and return JSON"
+			}
+		},
+		{
+			"name": "Detect Single Image (CSV)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": []
+						},
+						{
+							"key": "format",
+							"value": "csv",
+							"type": "text"
+						},
+						{
+							"key": "save_local",
+							"value": "true",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/detect",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"detect"
+					]
+				},
+				"description": "Detect license plates in a single image and return CSV"
+			}
+		},
+		{
+			"name": "Detect Batch Images",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "files[]",
+							"type": "file",
+							"src": []
+						},
+						{
+							"key": "files[]",
+							"type": "file",
+							"src": []
+						},
+						{
+							"key": "format",
+							"value": "json",
+							"type": "text"
+						},
+						{
+							"key": "save_local",
+							"value": "true",
+							"type": "text"
+						},
+						{
+							"key": "send_laravel",
+							"value": "false",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/detect/batch",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"detect",
+						"batch"
+					]
+				},
+				"description": "Detect license plates in multiple images"
+			}
+		},
+		{
+			"name": "Detect Video",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": []
+						},
+						{
+							"key": "format",
+							"value": "json",
+							"type": "text"
+						},
+						{
+							"key": "save_local",
+							"value": "true",
+							"type": "text"
+						},
+						{
+							"key": "send_laravel",
+							"value": "false",
+							"type": "text"
+						},
+						{
+							"key": "skip_frames",
+							"value": "5",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/detect/video",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"detect",
+						"video"
+					]
+				},
+				"description": "Detect license plates in a video file"
+			}
+		},
+		{
+			"name": "Get Saved Results",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/v1/results/:result_id?format=json",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"results",
+						":result_id"
+					],
+					"query": [
+						{
+							"key": "format",
+							"value": "json"
+						}
+					],
+					"variable": [
+						{
+							"key": "result_id",
+							"value": "550e8400-e29b-41d4-a716-446655440000"
+						}
+					]
+				},
+				"description": "Retrieve previously saved detection results by ID"
+			}
+		}
+	]
+}
